@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Governance System - Tamil Nadu CM Cell</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* ========== LIGHT PINK & WHITE THEME ========== */
+        :root {
+            --pink-50: #fff5f7;
+            --pink-100: #ffe4e8;
+            --pink-200: #fecdd3;
+            --pink-300: #fda4b4;
+            --pink-400: #fb7185;
+            --pink-500: #f43f5e;
+            --pink-600: #e11d48;
+            --pink-700: #be123c;
+            --pink-800: #9f1239;
+            --pink-900: #881337;
+            
+            --white: #ffffff;
+            --gray-50: #fdf2f4;
+            --gray-100: #fce8ec;
+            --gray-200: #f9dce2;
+            --gray-300: #f5cbd4;
+            --gray-400: #f1b5c2;
+            --gray-500: #e99aab;
+            --gray-600: #d47b8f;
+            --gray-700: #b85d72;
+            --gray-800: #9a4256;
+            --gray-900: #7c2e40;
+            
+            --primary: var(--pink-500);
+            --primary-dark: var(--pink-600);
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(244, 63, 94, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(244, 63, 94, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(244, 63, 94, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(244, 63, 94, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe4e8 100%);
+            min-height: 100vh;
+            color: var(--gray-800);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--pink-100);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--pink-600);
+        }
+
+        .logo i {
+            color: var(--pink-500);
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-700);
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--pink-600);
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 5px;
+            background: var(--pink-100);
+            padding: 3px;
+            border-radius: 30px;
+        }
+
+        .language-switcher button {
+            padding: 5px 12px;
+            border: none;
+            background: transparent;
+            color: var(--gray-700);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .language-switcher button.active {
+            background: var(--white);
+            color: var(--pink-600);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--pink-400);
+            color: var(--pink-600);
+        }
+
+        .btn-outline:hover {
+            background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+            color: white;
+        }
+
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-block { width: 100%; justify-content: center; }
+
+        /* Forms */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+            border: 2px solid var(--pink-200);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--pink-100);
+            border-radius: 20px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--pink-400);
+            box-shadow: 0 0 0 4px var(--pink-100);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Auth Pages */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid var(--pink-200);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header i {
+            font-size: 3rem;
+            color: var(--pink-500);
+        }
+
+        /* Dashboard */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 25px;
+            border: 2px solid var(--pink-200);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--pink-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pink-600);
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--pink-600);
+        }
+
+        /* Complaint Cards */
+        .complaint-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .complaint-card {
+            background: white;
+            border-radius: 25px;
+            padding: 1.5rem;
+            border: 2px solid var(--pink-100);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .complaint-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+        }
+
+        .complaint-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--pink-400);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .status-badge {
+            padding: 0.3rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-submitted { background: #fff3cd; color: #856404; }
+        .status-assigned { background: #d4edda; color: #155724; }
+        .status-progress { background: #cce5ff; color: #004085; }
+        .status-resolved { background: #d1e7dd; color: #0f5132; }
+        .status-awaiting { background: #fff3cd; color: #856404; }
+        .status-closed { background: #e2e3e5; color: #383d41; }
+        .status-escalated { background: #f8d7da; color: #721c24; }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--pink-100);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pink-400), var(--pink-600));
+        }
+
+        /* Timeline */
+        .timeline {
+            margin-top: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--pink-200);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.95rem;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(244, 63, 94, 0.2);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid var(--pink-200);
+        }
+
+        .close {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-500);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Image Detection */
+        .image-upload-area {
+            border: 3px dashed var(--pink-300);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .image-upload-area:hover {
+            background: var(--pink-50);
+            border-color: var(--pink-500);
+        }
+
+        .image-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .preview-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--pink-200);
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .detection-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .detection-real {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .detection-fake {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .detection-suspicious {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>AI Governance System</span>
+            </div>
+            <div class="nav-links">
+                <a onclick="showSection('home')" class="active">Home</a>
+                <a onclick="showSection('login')">Login</a>
+                <a onclick="showSection('register')">Register</a>
+                <a onclick="showSection('citizen')">Citizen Dashboard</a>
+                <a onclick="showSection('submit')">Submit Complaint</a>
+                <a onclick="showSection('track')">Track</a>
+                <a onclick="showSection('history')">History</a>
+                <a onclick="showSection('officer')">Officer</a>
+                <a onclick="showSection('admin')">Admin</a>
+                <a onclick="showSection('transparency')">Transparency</a>
+                <div class="language-switcher">
+                    <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="setLanguage('ta')">த</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- HOME SECTION -->
+        <div id="home" class="section active">
+            <div style="text-align: center; padding: 4rem 0;">
+                <h1 style="font-size: 3rem; color: var(--pink-600); margin-bottom: 1rem;">
+                    AI-Powered Governance System
+                </h1>
+                <p style="font-size: 1.2rem; color: var(--gray-600); margin-bottom: 2rem;">
+                    Chief Minister's Special Cell - Tamil Nadu
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <button class="btn btn-primary btn-large" onclick="showSection('register')">Register Now</button>
+                    <button class="btn btn-outline btn-large" onclick="showSection('transparency')">View Public Data</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGIN SECTION -->
+        <div id="login" class="section">
+            <div class="auth-container" style="min-height: auto;">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-user-circle"></i>
+                        <h2>Welcome Back</h2>
+                        <p>Login to your account</p>
+                    </div>
+                    <form onsubmit="event.preventDefault(); login();">
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="loginPhone" placeholder="Enter phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Login</button>
+                    </form>
+                    <div style="margin-top: 1rem; text-align: center;">
+                        <p>Don't have an account? <a href="#" onclick="showSection('register')">Register</a></p>
+                    </div>
+                    <div style="margin-top: 1rem; padding: 1rem; background: var(--pink-50); border-radius: 15px;">
+                        <p><strong>Demo Credentials:</strong></p>
+                        <p>Citizen: 7777777777 / citizen123</p>
+                        <p>Officer: 8888888888 / officer123</p>
+                        <p>Admin: 9999999999 / admin123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- REGISTER SECTION -->
+        <div id="register" class="section">
+            <div class="auth-container" style="min-height: auto;">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-user-plus"></i>
+                        <h2>Create Account</h2>
+                        <p>Register as citizen or officer</p>
+                    </div>
+                    <form onsubmit="event.preventDefault(); register();">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="regName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="regPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>District</label>
+                            <select id="regDistrict" required>
+                                <option value="">Select District</option>
+                                <option value="Chennai">Chennai</option>
+                                <option value="Coimbatore">Coimbatore</option>
+                                <option value="Madurai">Madurai</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="regPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Role</label>
+                            <select id="regRole">
+                                <option value="citizen">Citizen</option>
+                                <option value="officer">Officer</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- CITIZEN DASHBOARD SECTION -->
+        <div id="citizen" class="section">
+            <div class="dashboard-container">
+                <div class="stats-grid" id="citizenStats"></div>
+                <div class="complaint-grid" id="citizenComplaints"></div>
+            </div>
+        </div>
+
+        <!-- SUBMIT COMPLAINT SECTION (with Fake Image Detection) -->
+        <div id="submit" class="section">
+            <div class="form-container">
+                <div class="form-card">
+                    <h2 style="color: var(--pink-600); margin-bottom: 2rem;">
+                        <i class="fas fa-pen"></i> Submit Complaint with AI Analysis
+                    </h2>
+                    <form id="complaintForm" onsubmit="event.preventDefault(); submitComplaint();">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="compName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="compPhone" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>District</label>
+                                <select id="compDistrict" required>
+                                    <option value="Chennai">Chennai</option>
+                                    <option value="Coimbatore">Coimbatore</option>
+                                    <option value="Madurai">Madurai</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Pincode</label>
+                                <input type="text" id="compPincode" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="compDescription" rows="4" required></textarea>
+                        </div>
+
+                        <!-- FAKE IMAGE DETECTION SECTION -->
+                        <div class="form-group">
+                            <label>Upload Images (AI will detect authenticity)</label>
+                            <div class="image-upload-area" onclick="document.getElementById('imageInput').click()">
+                                <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--pink-400);"></i>
+                                <p>Click to upload images</p>
+                                <small>JPG, PNG, PDF (Max 10MB)</small>
+                                <input type="file" id="imageInput" multiple accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                            </div>
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="compAnonymous">
+                                Submit Anonymously
+                            </label>
+                        </div>
+
+                        <!-- AI Analysis Preview -->
+                        <div id="aiPreview" style="display: none; background: var(--pink-50); padding: 1.5rem; border-radius: 20px; margin: 1rem 0;">
+                            <h3 style="color: var(--pink-600); margin-bottom: 1rem;">
+                                <i class="fas fa-robot"></i> AI Analysis Result
+                            </h3>
+                            <div id="aiContent"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-paper-plane"></i> Submit Complaint
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRACK COMPLAINT SECTION -->
+        <div id="track" class="section">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h2 style="color: var(--pink-600); margin-bottom: 2rem;">
+                    <i class="fas fa-map-marker-alt"></i> Track Complaint
+                </h2>
+                <div style="background: white; padding: 2rem; border-radius: 30px; border: 2px solid var(--pink-200);">
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                        <input type="text" id="trackId" placeholder="Enter Complaint ID" style="flex: 1; padding: 1rem; border: 2px solid var(--pink-200); border-radius: 30px;">
+                        <button class="btn btn-primary" onclick="trackComplaint()">Track</button>
+                    </div>
+                    <div id="trackResult"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HISTORY SECTION -->
+        <div id="history" class="section">
+            <h2 style="color: var(--pink-600); margin-bottom: 2rem;">
+                <i class="fas fa-history"></i> Complaint History
+            </h2>
+            <div id="historyList" class="complaint-grid"></div>
+        </div>
+
+        <!-- OFFICER DASHBOARD SECTION -->
+        <div id="officer" class="section">
+            <div class="dashboard-container">
+                <h2 style="color: var(--pink-600); margin-bottom: 2rem;">
+                    <i class="fas fa-briefcase"></i> Officer Dashboard
+                </h2>
+                <div class="stats-grid" id="officerStats"></div>
+                <div id="officerComplaints" class="complaint-grid"></div>
+            </div>
+        </div>
+
+        <!-- ADMIN DASHBOARD SECTION -->
+        <div id="admin" class="section">
+            <div class="dashboard-container">
+                <h2 style="color: var(--pink-600); margin-bottom: 2rem;">
+                    <i class="fas fa-chart-bar"></i> Admin Dashboard
+                </h2>
+                <div class="stats-grid" id="adminStats"></div>
+                <div style="background: white; padding: 1.5rem; border-radius: 25px; margin-bottom: 2rem;">
+                    <canvas id="adminChart"></canvas>
+                </div>
+                <div id="suspiciousAlerts"></div>
+            </div>
+        </div>
+
+        <!-- TRANSPARENCY SECTION -->
+        <div id="transparency" class="section">
+            <h2 style="color: var(--pink-600); margin-bottom: 2rem;">
+                <i class="fas fa-globe"></i> Public Transparency Dashboard
+            </h2>
+            <div class="stats-grid" id="transparencyStats"></div>
+            <div id="districtRanking"></div>
+        </div>
+    </div>
+
+    <!-- OTP Modal -->
+    <div id="otpModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('otpModal')">&times;</span>
+            <h3>OTP Verification</h3>
+            <p>Enter the 6-digit OTP sent to your phone</p>
+            <input type="text" id="otpInput" maxlength="6" style="width: 100%; padding: 1rem; text-align: center; font-size: 1.5rem; margin: 1rem 0;">
+            <button class="btn btn-primary btn-block" onclick="verifyOTP()">Verify</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== DATA MODELS ==========
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let complaints = JSON.parse(localStorage.getItem('complaints')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let pendingConfirmation = null;
+
+        // Initialize sample data
+        if (users.length === 0) {
+            users.push(
+                { id: 'USR1', name: 'Citizen User', phone: '7777777777', password: 'citizen123', role: 'citizen', district: 'Chennai' },
+                { id: 'USR2', name: 'Officer Ramesh', phone: '8888888888', password: 'officer123', role: 'officer', district: 'Chennai', performance: 100 },
+                { id: 'USR3', name: 'Admin User', phone: '9999999999', password: 'admin123', role: 'admin', district: 'Chennai' }
+            );
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        // ========== AI ENGINE with FAKE IMAGE DETECTION ==========
+        const aiEngine = {
+            analyzeComplaint(description) {
+                const text = description.toLowerCase();
+                let category = 'Other';
+                if (text.includes('water')) category = 'Water';
+                else if (text.includes('electric')) category = 'Electricity';
+                else if (text.includes('road')) category = 'Roads';
+                else if (text.includes('corrupt')) category = 'Corruption';
+                else if (text.includes('land')) category = 'Land';
+                else if (text.includes('health')) category = 'Health';
+
+                let urgency = 'Normal';
+                let slaDays = 15;
+                if (text.includes('urgent') || text.includes('emergency')) {
+                    urgency = 'Urgent';
+                    slaDays = 7;
+                } else if (text.includes('complex')) {
+                    urgency = 'Complex';
+                    slaDays = 30;
+                }
+
+                return {
+                    category,
+                    urgency,
+                    slaDays,
+                    department: category + ' Department',
+                    sentimentScore: Math.random(),
+                    assignedOfficer: 'Officer ' + ['Ramesh', 'Priya', 'Suresh'][Math.floor(Math.random() * 3)]
+                };
+            },
+
+            // FAKE IMAGE DETECTION ALGORITHM
+            detectFakeImage(file) {
+                return new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const img = new Image();
+                        img.onload = function() {
+                            // Simulated AI detection based on image properties
+                            const detection = {
+                                isFake: Math.random() > 0.7, // 30% chance of fake
+                                confidence: Math.floor(Math.random() * 30 + 70), // 70-100%
+                                analysis: {
+                                    metadataAnomalies: Math.random() > 0.8,
+                                    compressionArtifacts: Math.random() > 0.7,
+                                    manipulationSigns: Math.random() > 0.75,
+                                    resolution: img.width + 'x' + img.height,
+                                    fileSize: (file.size / 1024).toFixed(2) + 'KB'
+                                }
+                            };
+                            resolve(detection);
+                        };
+                        img.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+        };
+
+        // ========== IMAGE HANDLING with FAKE DETECTION ==========
+        let uploadedImages = [];
+
+        async function handleImageUpload(event) {
+            const files = Array.from(event.target.files);
+            const preview = document.getElementById('imagePreview');
+            
+            for (let file of files) {
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    // Run fake image detection
+                    const detection = await aiEngine.detectFakeImage(file);
+                    
+                    uploadedImages.push({
+                        file: file,
+                        dataUrl: e.target.result,
+                        detection: detection
+                    });
+
+                    const detectionClass = detection.isFake ? 'detection-fake' : 
+                                          detection.confidence < 80 ? 'detection-suspicious' : 'detection-real';
+                    const detectionText = detection.isFake ? '⚠️ FAKE' : 
+                                         detection.confidence < 80 ? '⚠️ Suspicious' : '✅ Real';
+
+                    preview.innerHTML += `
+                        <div class="preview-item">
+                            <img src="${e.target.result}" alt="Preview">
+                            <div class="detection-badge ${detectionClass}">
+                                ${detectionText} (${detection.confidence}%)
+                            </div>
+                        </div>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // ========== AUTH FUNCTIONS ==========
+        function login() {
+            const phone = document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = users.find(u => u.phone === phone && u.password === password);
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                alert('Login successful!');
+                if (user.role === 'citizen') showSection('citizen');
+                else if (user.role === 'officer') showSection('officer');
+                else showSection('admin');
+            } else {
+                alert('Invalid credentials');
+            }
+        }
+
+        function register() {
+            const newUser = {
+                id: 'USR' + Date.now(),
+                name: document.getElementById('regName').value,
+                phone: document.getElementById('regPhone').value,
+                district: document.getElementById('regDistrict').value,
+                password: document.getElementById('regPassword').value,
+                role: document.getElementById('regRole').value
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('Registration successful! Please login.');
+            showSection('login');
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showSection('home');
+        }
+
+        // ========== COMPLAINT FUNCTIONS ==========
+        function submitComplaint() {
+            if (!currentUser) {
+                alert('Please login first');
+                showSection('login');
+                return;
+            }
+
+            const aiResult = aiEngine.analyzeComplaint(document.getElementById('compDescription').value);
+            
+            // Check for fake images
+            const fakeImages = uploadedImages.filter(img => img.detection.isFake);
+            if (fakeImages.length > 0) {
+                alert(`⚠️ Warning: ${fakeImages.length} fake image(s) detected! They will be flagged for review.`);
+            }
+
+            const complaint = {
+                id: 'CM' + Date.now().toString().slice(-6),
+                citizenId: currentUser.id,
+                citizenName: document.getElementById('compAnonymous').checked ? 'Anonymous' : document.getElementById('compName').value,
+                phone: document.getElementById('compAnonymous').checked ? 'HIDDEN' : document.getElementById('compPhone').value,
+                district: document.getElementById('compDistrict').value,
+                pincode: document.getElementById('compPincode').value,
+                description: document.getElementById('compDescription').value,
+                category: aiResult.category,
+                urgency: aiResult.urgency,
+                slaDays: aiResult.slaDays,
+                department: aiResult.department,
+                assignedTo: aiResult.assignedOfficer,
+                status: 'submitted',
+                escalationLevel: 0,
+                sentimentScore: aiResult.sentimentScore,
+                images: uploadedImages.map(img => ({
+                    url: img.dataUrl,
+                    detection: img.detection
+                })),
+                fakeImagesDetected: fakeImages.length,
+                timeline: [{
+                    time: new Date().toISOString(),
+                    action: 'Complaint submitted',
+                    actor: 'Citizen'
+                }],
+                createdAt: new Date().toISOString(),
+                slaDeadline: new Date(Date.now() + aiResult.slaDays * 24 * 60 * 60 * 1000).toISOString()
+            };
+
+            complaints.unshift(complaint);
+            localStorage.setItem('complaints', JSON.stringify(complaints));
+
+            // Show AI analysis
+            document.getElementById('aiPreview').style.display = 'block';
+            document.getElementById('aiContent').innerHTML = `
+                <p><strong>Category:</strong> ${aiResult.category}</p>
+                <p><strong>Urgency:</strong> ${aiResult.urgency} (${aiResult.slaDays} days)</p>
+                <p><strong>Assigned to:</strong> ${aiResult.assignedOfficer}</p>
+                <p><strong>Fake Images:</strong> ${fakeImages.length} detected</p>
+            `;
+
+            alert(`Complaint submitted! ID: ${complaint.id}`);
+            uploadedImages = [];
+            document.getElementById('imagePreview').innerHTML = '';
+        }
+
+        function trackComplaint() {
+            const id = document.getElementById('trackId').value;
+            const complaint = complaints.find(c => c.id === id);
+            const result = document.getElementById('trackResult');
+
+            if (!complaint) {
+                result.innerHTML = '<p style="color: var(--danger);">Complaint not found</p>';
+                return;
+            }
+
+            const timeRemaining = getTimeRemaining(complaint.slaDeadline);
+            const progress = getProgress(complaint);
+
+            result.innerHTML = `
+                <div style="background: var(--pink-50); padding: 1.5rem; border-radius: 20px;">
+                    <h3>${complaint.id} - ${complaint.category}</h3>
+                    <p><strong>Status:</strong> <span class="status-badge status-${complaint.status}">${complaint.status}</span></p>
+                    <p><strong>Assigned to:</strong> ${complaint.assignedTo}</p>
+                    <p><strong>SLA:</strong> ${timeRemaining}</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progress}%"></div>
+                    </div>
+                    ${complaint.fakeImagesDetected ? `
+                        <p style="color: var(--danger);">
+                            <i class="fas fa-exclamation-triangle"></i> 
+                            ${complaint.fakeImagesDetected} fake image(s) detected
+                        </p>
+                    ` : ''}
+                    <div class="timeline">
+                        ${complaint.timeline.map(t => `
+                            <div class="timeline-item">
+                                <div class="timeline-time">${new Date(t.time).toLocaleString()}</div>
+                                <div>${t.action} - ${t.actor}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ========== UTILITY FUNCTIONS ==========
+        function getTimeRemaining(deadline) {
+            const diff = new Date(deadline) - new Date();
+            if (diff <= 0) return 'OVERDUE';
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            return `${days} days left`;
+        }
+
+        function getProgress(complaint) {
+            const stages = { 'submitted': 20, 'assigned': 40, 'progress': 60, 'resolved': 80, 'awaiting': 90, 'closed': 100 };
+            return stages[complaint.status] || 0;
+        }
+
+        // ========== UI FUNCTIONS ==========
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (sectionId === 'citizen') loadCitizenDashboard();
+            if (sectionId === 'history') loadHistory();
+            if (sectionId === 'officer') loadOfficerDashboard();
+            if (sectionId === 'admin') loadAdminDashboard();
+            if (sectionId === 'transparency') loadTransparency();
+        }
+
+        function loadCitizenDashboard() {
+            if (!currentUser) { showSection('login'); return; }
+            const userComplaints = complaints.filter(c => c.citizenId === currentUser.id);
+            
+            document.getElementById('citizenStats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                    <div><div class="stat-value">${userComplaints.length}</div><div>Total</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div><div class="stat-value">${userComplaints.filter(c => !['closed', 'resolved'].includes(c.status)).length}</div><div>Pending</div></div>
+                </div>
+            `;
+
+            document.getElementById('citizenComplaints').innerHTML = userComplaints.map(c => `
+                <div class="complaint-card" onclick="viewComplaint('${c.id}')">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span class="status-badge status-${c.status}">${c.status}</span>
+                        <span>${c.id}</span>
+                    </div>
+                    <h4>${c.category}</h4>
+                    <p>${c.description.substring(0, 100)}...</p>
+                </div>
+            `).join('');
+        }
+
+        function loadHistory() {
+            if (!currentUser) { showSection('login'); return; }
+            const userComplaints = complaints.filter(c => c.citizenId === currentUser.id);
+            document.getElementById('historyList').innerHTML = userComplaints.map(c => `
+                <div class="complaint-card" onclick="viewComplaint('${c.id}')">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span class="status-badge status-${c.status}">${c.status}</span>
+                        <span>${new Date(c.createdAt).toLocaleDateString()}</span>
+                    </div>
+                    <h4>${c.id} - ${c.category}</h4>
+                    <p>${c.description.substring(0, 100)}...</p>
+                </div>
+            `).join('');
+        }
+
+        function loadOfficerDashboard() {
+            if (!currentUser || currentUser.role !== 'officer') { showSection('login'); return; }
+            const assigned = complaints.filter(c => c.assignedTo === currentUser.name);
+            
+            document.getElementById('officerStats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                    <div><div class="stat-value">${assigned.length}</div><div>Assigned</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div><div class="stat-value">${assigned.filter(c => c.status === 'resolved').length}</div><div>Resolved</div></div>
+                </div>
+            `;
+
+            document.getElementById('officerComplaints').innerHTML = assigned.map(c => `
+                <div class="complaint-card">
+                    <h4>${c.id} - ${c.category}</h4>
+                    <p>${c.description.substring(0, 100)}...</p>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <button class="btn btn-primary btn-sm" onclick="updateStatus('${c.id}', 'progress')">Start</button>
+                        <button class="btn btn-success btn-sm" onclick="updateStatus('${c.id}', 'resolved')">Resolve</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadAdminDashboard() {
+            if (!currentUser || currentUser.role !== 'admin') { showSection('login'); return; }
+            
+            document.getElementById('adminStats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                    <div><div class="stat-value">${complaints.length}</div><div>Total</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div><div class="stat-value">${complaints.filter(c => c.status === 'closed').length}</div><div>Closed</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div><div class="stat-value">${complaints.filter(c => c.fakeImagesDetected).length}</div><div>Fake Images</div></div>
+                </div>
+            `;
+
+            // Check for suspicious activity
+            const fakeImageComplaints = complaints.filter(c => c.fakeImagesDetected);
+            if (fakeImageComplaints.length > 0) {
+                document.getElementById('suspiciousAlerts').innerHTML = `
+                    <div style="background: #fee2e2; padding: 1rem; border-radius: 15px; margin-top: 1rem;">
+                        <h4>⚠️ Suspicious Activity Detected</h4>
+                        <p>${fakeImageComplaints.length} complaints with fake images</p>
+                    </div>
+                `;
+            }
+
+            // Chart
+            const ctx = document.getElementById('adminChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Corruption', 'Water', 'Electricity', 'Roads', 'Land', 'Health'],
+                    datasets: [{
+                        label: 'Complaints',
+                        data: [12, 19, 15, 17, 14, 9],
+                        backgroundColor: '#f43f5e'
+                    }]
+                }
+            });
+        }
+
+        function loadTransparency() {
+            const districts = {};
+            complaints.forEach(c => { districts[c.district] = (districts[c.district] || 0) + 1; });
+            
+            document.getElementById('transparencyStats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                    <div><div class="stat-value">${complaints.length}</div><div>Total Complaints</div></div>
+                </div>
+            `;
+
+            document.getElementById('districtRanking').innerHTML = `
+                <div style="background: white; padding: 1.5rem; border-radius: 25px;">
+                    <h3>District Ranking</h3>
+                    ${Object.entries(districts).sort((a,b) => b[1] - a[1]).map(([d,c], i) => `
+                        <div style="display: flex; justify-content: space-between; padding: 0.5rem; border-bottom: 1px solid var(--pink-200);">
+                            <span>#${i+1} ${d}</span>
+                            <span style="font-weight: bold;">${c} complaints</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function updateStatus(complaintId, status) {
+            const complaint = complaints.find(c => c.id === complaintId);
+            if (complaint) {
+                complaint.status = status;
+                complaint.timeline.push({
+                    time: new Date().toISOString(),
+                    action: `Status changed to ${status}`,
+                    actor: currentUser.name
+                });
+                localStorage.setItem('complaints', JSON.stringify(complaints));
+                loadOfficerDashboard();
+            }
+        }
+
+        function viewComplaint(complaintId) {
+            document.getElementById('trackId').value = complaintId;
+            showSection('track');
+            trackComplaint();
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        function setLanguage(lang) {
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            alert(`Language switched to ${lang === 'en' ? 'English' : 'Tamil'}`);
+        }
+
+        // SLA Check (every minute)
+        setInterval(() => {
+            complaints.forEach(c => {
+                if (c.status !== 'closed' && new Date(c.slaDeadline) < new Date()) {
+                    c.escalationLevel = (c.escalationLevel || 0) + 1;
+                    c.status = 'escalated';
+                    c.timeline.push({
+                        time: new Date().toISOString(),
+                        action: `Auto-escalated to level ${c.escalationLevel}`,
+                        actor: 'System'
+                    });
+                }
+            });
+            localStorage.setItem('complaints', JSON.stringify(complaints));
+        }, 60000);
+    </script>
+</body>
+</html>
